@@ -62,8 +62,11 @@
   --taupe-dark: #a3907d;   /* darker taupe for button hover (spec: hover = slightly darker, not lighter) */
   --gold: #cea44a;         /* Amber-gold — lighter and less saturated than before, still reads as gold not yellow */
   --gold-soft: #ddbd72;    /* lighter gold, for the rare hover on an accent-colored element */
-  --stone: #8d7f70;        /* secondary / muted text — warm muted brown, between espresso and taupe */
-  --stone-dark: #8d7f70;
+  --stone: #695f54;        /* darkened for WCAG AA contrast (4.5:1) on beige */        /* secondary / muted text — warm muted brown, between espresso and taupe */
+  --stone-dark: #695f54;
+  --gold-text: #785c20;    /* darker bronze-gold for small gold TEXT on light backgrounds (WCAG AA) */
+  --btn-bg: #7d6e60;       /* deeper taupe for buttons with white text (WCAG AA) */
+  --btn-bg-hover: #6e6052;
   --line-on-dark: rgba(248, 245, 240, 0.14);
   --line-on-light: rgba(74, 64, 56, 0.12);
 
@@ -224,12 +227,12 @@ ul, ol { list-style: none; }
 }
 
 .btn--primary {
-  background: var(--taupe);
+  background: var(--btn-bg);
   color: #ffffff;
   box-shadow: 0 8px 24px -8px rgba(184, 168, 153, 0.5);
 }
 .btn--primary:hover {
-  background: var(--taupe-dark);
+  background: var(--btn-bg-hover);
   box-shadow: 0 12px 32px -8px rgba(163, 144, 125, 0.55);
   animation: btnBreathe 1.8s ease-in-out infinite;
 }
@@ -989,20 +992,29 @@ ul, ol { list-style: none; }
 .testimonial-dots {
   display: flex;
   justify-content: center;
-  gap: 0.6rem;
+  gap: 0.25rem;
   margin-top: var(--space-lg);
 }
 .testimonial-dot {
+  /* 24×24 px tap area (WCAG target size), visual dot stays 8px via ::before */
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.testimonial-dot::before {
+  content: "";
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  border: none;
   background: var(--line-on-light);
-  cursor: pointer;
-  padding: 0;
   transition: background var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
-.testimonial-dot.is-active {
+.testimonial-dot.is-active::before {
   background: var(--gold);
   transform: scale(1.3);
 }
@@ -1135,7 +1147,7 @@ ul, ol { list-style: none; }
 .footer__legal {
   margin-top: var(--space-md);
   font-size: 0.75rem;
-  opacity: 0.6;
+  color: var(--stone);
 }
 
 @media (min-width: 860px) {
@@ -1154,7 +1166,7 @@ ul, ol { list-style: none; }
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: var(--taupe);
+  background: var(--btn-bg);
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -1162,7 +1174,7 @@ ul, ol { list-style: none; }
   box-shadow: 0 10px 28px -6px rgba(0,0,0,0.35);
   transition: transform var(--dur) var(--ease), background var(--dur) var(--ease);
 }
-.sticky-cta:hover { transform: scale(1.06); background: var(--taupe-dark); }
+.sticky-cta:hover { transform: scale(1.06); background: var(--btn-bg-hover); }
 
 @media (min-width: 860px) {
   .sticky-cta { display: none; }
@@ -1181,6 +1193,7 @@ ul, ol { list-style: none; }
   opacity: 1;
   transform: translateY(0);
 }
+
 </style>
 </head>
 <body>
@@ -1449,12 +1462,12 @@ ul, ol { list-style: none; }
       </blockquote>
     </div>
 
-    <div class="testimonial-dots" role="tablist" aria-label="Weitere Stimmen anzeigen">
-      <button class="testimonial-dot is-active" type="button" data-index="0" aria-label="Stimme 1 anzeigen" aria-selected="true"></button>
-      <button class="testimonial-dot" type="button" data-index="1" aria-label="Stimme 2 anzeigen" aria-selected="false"></button>
-      <button class="testimonial-dot" type="button" data-index="2" aria-label="Stimme 3 anzeigen" aria-selected="false"></button>
-      <button class="testimonial-dot" type="button" data-index="3" aria-label="Stimme 4 anzeigen" aria-selected="false"></button>
-      <button class="testimonial-dot" type="button" data-index="4" aria-label="Stimme 5 anzeigen" aria-selected="false"></button>
+    <div class="testimonial-dots" role="group" aria-label="Weitere Stimmen anzeigen">
+      <button class="testimonial-dot is-active" type="button" data-index="0" aria-label="Stimme 1 anzeigen" aria-current="true"></button>
+      <button class="testimonial-dot" type="button" data-index="1" aria-label="Stimme 2 anzeigen"></button>
+      <button class="testimonial-dot" type="button" data-index="2" aria-label="Stimme 3 anzeigen"></button>
+      <button class="testimonial-dot" type="button" data-index="3" aria-label="Stimme 4 anzeigen"></button>
+      <button class="testimonial-dot" type="button" data-index="4" aria-label="Stimme 5 anzeigen"></button>
     </div>
   </section>
 
@@ -1705,7 +1718,7 @@ document.addEventListener('DOMContentLoaded', () => {
       slides.forEach((slide, i) => slide.classList.toggle('is-active', i === index));
       dots.forEach((dot, i) => {
         dot.classList.toggle('is-active', i === index);
-        dot.setAttribute('aria-selected', i === index ? 'true' : 'false');
+        if (i === index) dot.setAttribute('aria-current', 'true'); else dot.removeAttribute('aria-current');
       });
       current = index;
     };

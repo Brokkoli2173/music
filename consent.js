@@ -43,12 +43,12 @@
 .cc-opts label{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;cursor:pointer}\
 .cc-opts label:last-child{margin:0}\
 .cc-opts input{margin-top:3px;accent-color:#a3907d}\
-.cc-opts small{display:block;color:#8d7f70}\
+.cc-opts small{display:block;color:#695f54}\
 .cc-btns{display:flex;flex-wrap:wrap;gap:8px}\
 .cc-btns button{flex:1 1 auto;cursor:pointer;font:600 13px Inter,system-ui,sans-serif;letter-spacing:.04em;padding:12px 18px;border-radius:999px;border:1px solid #b8a899;background:transparent;color:#4a4038}\
-.cc-btns button.cc-primary{background:#b8a899;color:#fff}\
-.cc-btns button:hover{background:#a3907d;color:#fff;border-color:#a3907d}\
-.cc-banner .cc-links{margin:14px 0 0;font-size:12px;color:#8d7f70}';
+.cc-btns button.cc-primary{background:#7d6e60;border-color:#7d6e60;color:#fff}\
+.cc-btns button:hover{background:#6e6052;color:#fff;border-color:#6e6052}\
+.cc-banner .cc-links{margin:14px 0 0;font-size:12px;color:#695f54}';
 
   function build() {
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
